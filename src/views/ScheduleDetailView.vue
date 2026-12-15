@@ -44,7 +44,6 @@ async function copyAddress() {
           <span class="px-2 py-0.5 border text-[var(--fg-secondary)]" style="border-color: var(--line-subtle);">
             {{ event.typeLabel }}
           </span>
-          <span class="text-[var(--fg-muted)]">{{ event.tierLabel }}</span>
         </div>
 
         <div class="space-y-2">
@@ -97,30 +96,30 @@ async function copyAddress() {
           </h2>
           <dl class="space-y-3 text-sm text-[var(--fg-secondary)]">
             <div>
-              <dt class="font-mono text-[10px] tracking-[0.16em] text-[var(--fg-muted)]">OPEN / START</dt>
+              <dt class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">OPEN / START</dt>
               <dd class="font-mono mt-0.5 text-[var(--fg-primary)]">{{ event.open }} / {{ event.start }}</dd>
             </div>
             <div>
-              <dt class="font-mono text-[10px] tracking-[0.16em] text-[var(--fg-muted)]">STAGE TIME</dt>
+              <dt class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">STAGE TIME</dt>
               <dd class="mt-0.5 text-[var(--fg-primary)]">{{ event.appearance }}</dd>
             </div>
             <div>
-              <dt class="font-mono text-[10px] tracking-[0.16em] text-[var(--fg-muted)]">MERCH / TOKUTENKAI</dt>
+              <dt class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">MERCH / TOKUTENKAI</dt>
               <dd class="mt-0.5">{{ event.merch.type }}：{{ event.merch.time }}</dd>
             </div>
             <div>
-              <dt class="font-mono text-[10px] tracking-[0.16em] text-[var(--fg-muted)]">TICKET &amp; DRINK</dt>
+              <dt class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">TICKET &amp; DRINK</dt>
               <dd class="mt-0.5">
                 前売 {{ event.price.adv }} / 当日 {{ event.price.door }}
                 <span class="block text-xs text-[var(--fg-muted)] mt-0.5">{{ event.price.drink }}</span>
               </dd>
             </div>
             <div v-if="event.bonus">
-              <dt class="font-mono text-[10px] tracking-[0.16em] text-[var(--fg-muted)]">BONUS</dt>
+              <dt class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">BONUS</dt>
               <dd class="mt-0.5 text-[var(--fg-primary)]">{{ event.bonus }}</dd>
             </div>
             <div v-if="event.ticket.note">
-              <dt class="font-mono text-[10px] tracking-[0.16em] text-[var(--fg-muted)]">TICKET NOTE</dt>
+              <dt class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">TICKET NOTE</dt>
               <dd class="mt-0.5 text-xs">{{ event.ticket.note }}</dd>
             </div>
           </dl>
@@ -148,7 +147,7 @@ async function copyAddress() {
           </p>
 
           <div class="pt-1">
-            <p class="font-mono text-[10px] tracking-[0.16em] text-[var(--fg-muted)] mb-1">LINEUP</p>
+            <p class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)] mb-1">LINEUP</p>
             <p class="text-xs sm:text-sm leading-relaxed text-[var(--fg-primary)]">
               {{ event.acts.join(' / ') }}
             </p>
@@ -160,7 +159,7 @@ async function copyAddress() {
       <section class="border p-5 sm:p-6 space-y-4" style="border-color: var(--line-subtle); background-color: var(--surface-panel);">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style="border-color: var(--line-subtle);">
           <div>
-            <p class="font-mono text-[10px] tracking-[0.2em] text-[var(--fg-muted)]">VENUE &amp; ACCESS NOTE</p>
+            <p class="font-mono text-[11px] tracking-[0.2em] text-[var(--fg-muted)]">VENUE &amp; ACCESS NOTE</p>
             <h2 class="text-base font-medium text-[var(--fg-primary)] mt-1">
               {{ event.venue.name }}
             </h2>
@@ -190,7 +189,7 @@ async function copyAddress() {
         </div>
 
         <div class="border-l-2 border-[#3B4652] pl-3.5 py-0.5 space-y-1">
-          <p class="font-mono text-[10px] tracking-[0.16em] text-[var(--fg-muted)]">ACCESS NOTE（終電・動線）</p>
+          <p class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">ACCESS NOTE（終電・動線）</p>
           <p class="text-xs sm:text-sm leading-relaxed text-[var(--fg-primary)]">
             {{ event.accessNote }}
           </p>

@@ -116,7 +116,7 @@ onUnmounted(() => {
           />
           <p
             v-if="activePhoto"
-            class="absolute bottom-2.5 left-2.5 px-2.5 py-1 bg-[#0F1722]/80 text-[#F3F2EE] font-mono text-[10px] tracking-[0.14em]"
+            class="absolute bottom-2.5 left-2.5 px-2.5 py-1 bg-[#0F1722]/80 text-[#F3F2EE] font-mono text-[11px] tracking-[0.14em]"
           >
             {{ activePhoto.credit }}
           </p>
@@ -141,7 +141,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- 右：引き算プロフィール表 + NOTE / 5 TRACKS -->
+      <!-- 右：引き算プロフィール表 + 5 TRACKS -->
       <div class="space-y-8">
         <header class="border-b pb-5 space-y-2" style="border-color: var(--line-subtle);">
           <div class="flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-[var(--fg-muted)]">
@@ -152,7 +152,7 @@ onUnmounted(() => {
                 :style="{ backgroundColor: member.color.hex }"
                 aria-hidden="true"
               />
-              <span>{{ member.color.name }} ({{ member.color.hex }})</span>
+              <span>{{ member.color.name }}</span>
             </span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-medium tracking-wide text-[var(--fg-primary)]">
@@ -200,29 +200,20 @@ onUnmounted(() => {
           </div>
         </dl>
 
-        <!-- 控えめな NOTE / 5 TRACKS トグル -->
+        <!-- 控えめな 5 TRACKS トグル -->
         <details
           open
           class="border p-4 sm:p-5 space-y-4"
           style="border-color: var(--line-subtle); background-color: var(--surface-panel);"
         >
           <summary class="cursor-pointer list-none flex items-center justify-between font-mono text-xs tracking-[0.2em] text-[var(--fg-primary)]">
-            <span>NOTE / 5 TRACKS</span>
-            <span class="text-[10px] text-[var(--fg-muted)]">TOGGLE ↕</span>
+            <span>RECENT 5 TRACKS</span>
           </summary>
 
           <div class="pt-4 border-t space-y-5" style="border-color: var(--line-subtle);">
-            <div class="space-y-1.5">
-              <p class="font-mono text-[10px] tracking-[0.18em] text-[var(--fg-muted)]">AKISHIMA TIME NOTE</p>
-              <p class="text-sm leading-relaxed text-[var(--fg-primary)]">
-                「{{ member.note }}」
-              </p>
-            </div>
-
             <div class="space-y-2">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <p class="font-mono text-[10px] tracking-[0.18em] text-[var(--fg-muted)]">RECENT 5 TRACKS</p>
-                <p class="font-mono text-[10px] text-[var(--fg-muted)]">{{ member.tracksTaste }}</p>
+                <p class="font-mono text-[11px] text-[var(--fg-muted)]">{{ member.tracksTaste }}</p>
               </div>
               <ol class="divide-y border-y font-mono text-xs" style="border-color: var(--line-subtle);">
                 <li
@@ -230,7 +221,7 @@ onUnmounted(() => {
                   :key="idx"
                   class="py-2 flex items-baseline gap-3 text-[var(--fg-secondary)] border-[var(--line-subtle)]"
                 >
-                  <span class="text-[10px] text-[var(--fg-muted)]">0{{ idx + 1 }}</span>
+                  <span class="text-[11px] text-[var(--fg-muted)]">0{{ idx + 1 }}</span>
                   <span>{{ track }}</span>
                 </li>
               </ol>

@@ -23,7 +23,7 @@ const item = computed(() => newsList.find((n) => n.id === route.params.id))
         <div class="flex items-center gap-3 font-mono text-xs">
           <time class="text-[var(--fg-muted)]">{{ item.date }}</time>
           <span
-            class="px-2 py-0.5 text-[10px] tracking-[0.16em] border text-[var(--fg-secondary)]"
+            class="px-2 py-0.5 text-[11px] tracking-[0.16em] border text-[var(--fg-secondary)]"
             style="border-color: var(--line-subtle);"
           >
             {{ item.category }}

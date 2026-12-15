@@ -1,17 +1,16 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { scheduleList } from '../data/schedule'
 import { discographyList } from '../data/discography'
 import { newsList } from '../data/news'
-import { downloadIcsEvent } from '../utils/ics'
 import HeroSection from '../components/HeroSection.vue'
 import MemberSection from '../components/MemberSection.vue'
-import FlyerPreviewModal from '../components/FlyerPreviewModal.vue'
+import StrataHeading from '../components/StrataHeading.vue'
 
 const nextLive = computed(() => scheduleList.find((item) => item.isNext) || scheduleList[0])
 const latestRelease = computed(() => discographyList[0])
+const upcoming = computed(() => scheduleList.filter((item) => item.id !== nextLive.value?.id).slice(0, 3))
 const latestNews = computed(() => newsList.slice(0, 3))
-const flyerTarget = ref(null)
 </script>
 
 <template>
@@ -25,13 +24,10 @@ const flyerTarget = ref(null)
     >
       <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- 左 7col: NEXT LIVE -->
-        <div v-if="nextLive" class="lg:col-span-7 space-y-4">
-          <div class="flex items-baseline justify-between border-b pb-2.5" style="border-color: var(--line-subtle);">
-            <div class="flex items-baseline gap-3">
-              <span class="font-mono text-[11px] tracking-[0.22em] text-[var(--fg-muted)]">01 / PICKUP</span>
-              <h2 class="text-xl sm:text-2xl font-normal tracking-tight text-[var(--fg-primary)]">
-                Next Live
-              </h2>
+        <div v-if="nextLive" v-reveal class="lg:col-span-7 space-y-4">
+          <div class="flex items-end justify-between gap-4 border-b pb-3" style="border-color: var(--line-subtle);">
+            <div class="space-y-1.5">
+              <StrataHeading text="Next Live" :delay="120" />
             </div>
             <router-link
               to="/schedule"
@@ -46,11 +42,11 @@ const flyerTarget = ref(null)
             style="border-color: var(--line-subtle); background-color: var(--surface-panel);"
           >
             <div class="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3" style="border-color: var(--line-subtle);">
-              <p class="font-mono text-2xl sm:text-3xl font-light tracking-tight text-[var(--fg-primary)]">
+              <p class="font-mono text-[34px] sm:text-[44px] leading-none font-light tracking-[-0.02em] text-[var(--fg-primary)]">
                 {{ nextLive.date }}
                 <span class="text-xs font-normal ml-1 text-[var(--fg-muted)]">{{ nextLive.weekday }}</span>
               </p>
-              <div class="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em]">
+              <div class="flex items-center gap-2 font-mono text-[11px] tracking-[0.16em]">
                 <span class="px-2 py-0.5 border text-[var(--fg-secondary)]" style="border-color: var(--line-subtle);">
                   {{ nextLive.typeLabel }}
                 </span>
@@ -78,20 +74,8 @@ const flyerTarget = ref(null)
                 <dd class="font-mono">OPEN {{ nextLive.open }} / START {{ nextLive.start }}</dd>
               </div>
               <div class="flex gap-2">
-                <dt class="font-mono text-[11px] text-[var(--fg-muted)] shrink-0">STAGE</dt>
-                <dd>{{ nextLive.appearance }}</dd>
-              </div>
-              <div class="flex gap-2 sm:col-span-2">
-                <dt class="font-mono text-[11px] text-[var(--fg-muted)] shrink-0">MERCH</dt>
-                <dd>{{ nextLive.merch.type }} {{ nextLive.merch.time }}</dd>
-              </div>
-              <div class="flex gap-2 sm:col-span-2">
                 <dt class="font-mono text-[11px] text-[var(--fg-muted)] shrink-0">PRICE</dt>
                 <dd>{{ nextLive.price.summary }}</dd>
-              </div>
-              <div v-if="nextLive.bonus" class="flex gap-2 sm:col-span-2">
-                <dt class="font-mono text-[11px] text-[var(--fg-muted)] shrink-0">BONUS</dt>
-                <dd>{{ nextLive.bonus }}</dd>
               </div>
             </dl>
 
@@ -105,22 +89,6 @@ const flyerTarget = ref(null)
               >
                 RESERVE — {{ nextLive.ticket.vendor }} ↗
               </a>
-              <button
-                type="button"
-                class="px-3.5 py-2.5 border text-[var(--fg-primary)] hover:bg-[#3B4652] hover:text-[#F3F2EE] transition-colors tracking-[0.12em]"
-                style="border-color: var(--line-subtle);"
-                @click="flyerTarget = nextLive"
-              >
-                FLYER / TT
-              </button>
-              <button
-                type="button"
-                class="px-3 py-2.5 border text-[var(--fg-primary)] hover:bg-[#3B4652] hover:text-[#F3F2EE] transition-colors tracking-[0.12em]"
-                style="border-color: var(--line-subtle);"
-                @click="downloadIcsEvent(nextLive)"
-              >
-                + .ICS
-              </button>
               <router-link
                 :to="`/schedule/${nextLive.id}`"
                 class="ml-auto px-3 py-2 text-[var(--fg-muted)] hover:text-[var(--fg-primary)] underline underline-offset-4 tracking-[0.12em]"
@@ -129,16 +97,43 @@ const flyerTarget = ref(null)
               </router-link>
             </div>
           </div>
+
+          <!-- 続く公演：次の3本を行リストで -->
+          <div v-if="upcoming.length" class="pt-4">
+            <p class="font-mono text-[11px] tracking-[0.22em] text-[var(--fg-muted)] pb-2 border-b" style="border-color: var(--line-subtle);">
+              UPCOMING
+            </p>
+            <ul>
+              <li
+                v-for="(ev, idx) in upcoming"
+                :key="ev.id"
+                v-reveal="200 + idx * 80"
+                class="border-b"
+                style="border-color: var(--line-subtle);"
+              >
+                <router-link
+                  :to="`/schedule/${ev.id}`"
+                  class="group grid grid-cols-[92px_1fr_auto] sm:grid-cols-[120px_1fr_auto] gap-3 items-baseline py-3.5"
+                >
+                  <span class="font-mono text-[15px] sm:text-lg font-light tracking-tight text-[var(--fg-primary)]">
+                    {{ ev.date.slice(5) }}<span class="text-[11px] ml-1.5 text-[var(--fg-muted)]">{{ ev.weekday }}</span>
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-sm text-[var(--fg-primary)]">{{ ev.venue.name }}</span>
+                    <span class="block text-xs leading-relaxed text-[var(--fg-muted)] jp-phrase">{{ ev.typeLabel }} — {{ ev.title }}</span>
+                  </span>
+                  <span class="font-mono text-xs text-[var(--fg-muted)] transition-transform duration-500 group-hover:translate-x-1">→</span>
+                </router-link>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <!-- 右 5col: LATEST RELEASE -->
-        <div v-if="latestRelease" class="lg:col-span-5 space-y-4">
-          <div class="flex items-baseline justify-between border-b pb-2.5" style="border-color: var(--line-subtle);">
-            <div class="flex items-baseline gap-3">
-              <span class="font-mono text-[11px] tracking-[0.22em] text-[var(--fg-muted)]">02 / RELEASE</span>
-              <h2 class="text-xl sm:text-2xl font-normal tracking-tight text-[var(--fg-primary)]">
-                Discography
-              </h2>
+        <div v-if="latestRelease" v-reveal="160" class="lg:col-span-5 space-y-4">
+          <div class="flex items-end justify-between gap-4 border-b pb-3" style="border-color: var(--line-subtle);">
+            <div class="space-y-1.5">
+              <StrataHeading text="Discography" :delay="280" />
             </div>
             <router-link
               to="/discography"
@@ -148,43 +143,33 @@ const flyerTarget = ref(null)
             </router-link>
           </div>
 
-          <router-link
-            to="/discography"
-            class="group block border p-5 sm:p-6 transition-colors"
-            style="border-color: var(--line-subtle); background-color: var(--surface-panel);"
-          >
-            <div class="grid grid-cols-[112px_1fr] sm:grid-cols-[128px_1fr] gap-5 items-start">
-              <div class="aspect-square overflow-hidden border bg-[#D8DFE7]" style="border-color: var(--line-subtle);">
-                <img
-                  :src="latestRelease.cover"
-                  width="800"
-                  height="800"
-                  :alt="`${latestRelease.title} ジャケット`"
-                  loading="lazy"
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-
-              <div class="space-y-2 min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px] tracking-[0.16em]">
-                  <span class="px-2 py-0.5 bg-[#3B4652] text-[#F3F2EE]">{{ latestRelease.badge }}</span>
-                  <span class="text-[var(--fg-muted)]">{{ latestRelease.catalogNo }}</span>
-                </div>
-                <h3 class="text-base sm:text-lg font-medium text-[var(--fg-primary)] leading-snug">
-                  {{ latestRelease.title }}
-                </h3>
-                <p class="font-mono text-[11px] text-[var(--fg-muted)]">
-                  {{ latestRelease.releaseDate }} RELEASE
-                </p>
-                <p class="text-xs leading-relaxed text-[var(--fg-secondary)]">
-                  {{ latestRelease.specNote }}
-                </p>
-              </div>
+          <router-link to="/discography" class="group block">
+            <div v-reveal:image="320" class="relative aspect-square overflow-hidden bg-[#D8DFE7]">
+              <img
+                :src="latestRelease.cover"
+                width="800"
+                height="800"
+                :alt="`${latestRelease.title} ジャケット`"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+              />
+              <span class="absolute top-0 left-0 px-2.5 py-1 bg-[#0F1722] text-[#F3F2EE] font-mono text-[11px] tracking-[0.16em]">
+                {{ latestRelease.catalogNo }}
+              </span>
             </div>
 
-            <div class="mt-4 pt-3 border-t flex items-center justify-between font-mono text-[11px]" style="border-color: var(--line-subtle);">
-              <span class="text-[var(--fg-muted)]">{{ latestRelease.priceLabel }}</span>
-              <span class="text-[var(--fg-primary)] group-hover:translate-x-0.5 transition-transform">
+            <div class="pt-4 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 items-baseline">
+              <p class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">
+                {{ latestRelease.badge }} / {{ latestRelease.releaseDate }} RELEASE
+              </p>
+              <span class="font-mono text-[11px] tracking-[0.14em] text-[var(--fg-muted)] text-right">{{ latestRelease.priceLabel.split(' / ')[0] }}</span>
+              <h3 class="col-span-2 text-xl sm:text-2xl font-light tracking-[0.01em] text-[var(--fg-primary)]">
+                {{ latestRelease.title }}
+              </h3>
+              <p class="col-span-2 text-xs leading-relaxed text-[var(--fg-secondary)]">
+                {{ latestRelease.specNote }}
+              </p>
+              <span class="arrow-link col-span-2 mt-2 justify-self-start font-mono text-[11px] tracking-[0.16em] text-[var(--fg-primary)]">
                 TRACKLIST &amp; STREAM →
               </span>
             </div>
@@ -200,10 +185,7 @@ const flyerTarget = ref(null)
     >
       <div class="grid md:grid-cols-[240px_1fr] gap-6 md:gap-10 items-start">
         <div class="space-y-2">
-          <p class="font-mono text-[11px] tracking-[0.22em] text-[var(--fg-muted)]">03 / NEWS</p>
-          <h2 class="text-2xl sm:text-3xl font-normal tracking-tight text-[var(--fg-primary)]">
-            Updates
-          </h2>
+          <StrataHeading text="Updates" :delay="100" />
           <div class="pt-2">
             <router-link
               to="/news"
@@ -214,40 +196,41 @@ const flyerTarget = ref(null)
           </div>
         </div>
 
-        <ul class="divide-y border-y" style="border-color: var(--line-subtle); --tw-divide-opacity: 1;">
-          <li
-            v-for="item in latestNews"
-            :key="item.id"
-            class="border-[var(--line-subtle)]"
-          >
-            <router-link
-              :to="`/news/${item.id}`"
-              class="group py-4 sm:py-5 grid sm:grid-cols-[164px_1fr_auto] gap-2 sm:gap-5 items-baseline hover:opacity-80 transition-opacity"
+        <div>
+          <ul class="divide-y border-y" style="border-color: var(--line-subtle); --tw-divide-opacity: 1;">
+            <li
+              v-for="(item, idx) in latestNews"
+              :key="item.id"
+              v-reveal="idx * 90"
+              class="border-[var(--line-subtle)]"
             >
-              <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                <time class="text-[var(--fg-muted)]">{{ item.date }}</time>
-                <span
-                  class="px-1.5 py-0.5 text-[9px] tracking-[0.16em] border text-[var(--fg-secondary)]"
-                  style="border-color: var(--line-subtle);"
-                >
-                  {{ item.category }}
+              <router-link
+                :to="`/news/${item.id}`"
+                class="group py-4 sm:py-5 grid sm:grid-cols-[164px_1fr_auto] gap-2 sm:gap-5 items-baseline hover:opacity-80 transition-opacity"
+              >
+                <div class="flex items-center gap-2.5 font-mono text-[11px]">
+                  <time class="text-[var(--fg-muted)]">{{ item.date }}</time>
+                  <span
+                    class="px-1.5 py-0.5 text-[10px] tracking-[0.16em] border text-[var(--fg-secondary)]"
+                    style="border-color: var(--line-subtle);"
+                  >
+                    {{ item.category }}
+                  </span>
+                </div>
+                <h3 class="jp-phrase text-sm sm:text-[15px] font-normal leading-relaxed text-[var(--fg-primary)]">
+                  {{ item.title }}
+                </h3>
+                <span class="hidden sm:inline font-mono text-xs text-[var(--fg-muted)] group-hover:translate-x-0.5 transition-transform">
+                  →
                 </span>
-              </div>
-              <h3 class="text-sm sm:text-[15px] font-normal leading-relaxed text-[var(--fg-primary)]">
-                {{ item.title }}
-              </h3>
-              <span class="hidden sm:inline font-mono text-xs text-[var(--fg-muted)] group-hover:translate-x-0.5 transition-transform">
-                →
-              </span>
-            </router-link>
-          </li>
-        </ul>
+              </router-link>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- 04 / PROFILE -->
     <MemberSection source="home" />
-
-    <FlyerPreviewModal :event="flyerTarget" @close="flyerTarget = null" />
   </div>
 </template>

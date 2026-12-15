@@ -24,7 +24,24 @@
     />
     <meta name="twitter:image" content="ogp.webp" />
     <meta name="theme-color" content="#F4F5F7" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          if (!sessionStorage.getItem('aqr-intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.dataset.intro = '1'
+            setTimeout(function () {
+              delete document.documentElement.dataset.intro
+            }, 6000)
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <style>
+      html[data-intro='1'] { background: #0f1722; }
+      html[data-intro='1'] body { overflow: hidden; }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

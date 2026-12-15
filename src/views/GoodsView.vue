@@ -6,8 +6,7 @@ import { goodsMeta, goodsList } from '../data/goods'
   <div class="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-10">
     <header class="border-b pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-5" style="border-color: var(--line-subtle);">
       <div class="space-y-2">
-        <p class="font-mono text-[11px] tracking-[0.22em] text-[var(--fg-muted)]">06 / GOODS</p>
-        <h1 class="text-2xl sm:text-4xl font-normal tracking-tight text-[var(--fg-primary)]">
+        <h1 v-reveal:mask="90" class="text-2xl sm:text-4xl font-normal tracking-tight text-[var(--fg-primary)]">
           Official Goods
         </h1>
         <p class="text-xs sm:text-sm text-[var(--fg-secondary)]">
@@ -28,14 +27,14 @@ import { goodsMeta, goodsList } from '../data/goods'
     <!-- 高密度エディトリアル行リスト（カード囲い無し） -->
     <ul class="divide-y border-b" style="border-color: var(--line-subtle);">
       <li
-        v-for="item in goodsList"
+        v-for="(item, idx) in goodsList"
         :key="item.id"
+        v-reveal="Math.min(idx, 6) * 70"
         class="py-5 grid sm:grid-cols-[120px_1fr_140px] gap-3 sm:gap-6 items-baseline border-[var(--line-subtle)]"
         :class="item.soldOut ? 'opacity-60' : ''"
       >
         <div class="flex sm:flex-col items-center sm:items-start justify-between gap-1 font-mono text-[11px]">
-          <span class="text-[var(--fg-muted)]">{{ item.code }}</span>
-          <span class="text-[10px] tracking-[0.14em] text-[var(--fg-muted)]">{{ item.category }}</span>
+          <span class="text-[11px] tracking-[0.14em] text-[var(--fg-muted)]">{{ item.category }}</span>
         </div>
 
         <div class="space-y-1 min-w-0">
@@ -45,7 +44,7 @@ import { goodsMeta, goodsList } from '../data/goods'
             </h2>
             <span
               v-if="item.soldOut"
-              class="font-mono text-[10px] tracking-[0.16em] px-2 py-0.5 bg-[#3B4652] text-[#F3F2EE]"
+              class="font-mono text-[11px] tracking-[0.16em] px-2 py-0.5 bg-[#3B4652] text-[#F3F2EE]"
             >
               SOLD OUT
             </span>
@@ -60,7 +59,7 @@ import { goodsMeta, goodsList } from '../data/goods'
 
         <div class="sm:text-right font-mono">
           <span class="text-base sm:text-lg font-normal text-[var(--fg-primary)]">{{ item.price }}</span>
-          <span class="block text-[10px] text-[var(--fg-muted)] mt-0.5">
+          <span class="block text-[11px] text-[var(--fg-muted)] mt-0.5">
             {{ item.soldOut ? '販売終了' : '会場物販 / 通販' }}
           </span>
         </div>

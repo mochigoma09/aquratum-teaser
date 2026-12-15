@@ -45,7 +45,7 @@ export const groupProfile = {
 
 /**
  * 引き算プロフィール設計（正本: v2設計書 §2.1 & §2.2）
- * 公開項目: 氏名・ローマ字・くすみカラー・誕生日・出身地・身長・SNSリンク + NOTE / 5 TRACKS
+ * 公開項目: 氏名・ローマ字・くすみカラー・誕生日・出身地・身長・SNSリンク + 5 TRACKS
  * ※ #E8E6DF (Fossil White) は明地での文字不可視を防ぐため装飾スウォッチ専用とし、テキストには使用しない
  */
 export const members = [
@@ -68,7 +68,6 @@ export const members = [
       instagram: '@aqr_shizuku',
       instagramUrl: 'https://instagram.com/aqr_shizuku',
     },
-    note: '新宿23:42の青梅行きに乗れた日は、立川を過ぎたあたりでイヤホンを外す。線路の音が急に軽くなるのが好き。',
     tracksTaste: 'Electronica / Dream Pop / JP Alternative Rock',
     tracks: [
       'Asobi Seksu — Thursday',
@@ -107,7 +106,6 @@ export const members = [
       instagram: '@aqr_nagi',
       instagramUrl: 'https://instagram.com/aqr_nagi',
     },
-    note: '雨上がりの拝島水道橋、赤いアーチの下だけ風が違う。35mmの残りが4枚あると必ずあそこへ歩いてしまう。',
     tracksTaste: 'Ambient / Post-Classical / Shoegaze',
     tracks: [
       'きのこ帝国 — クロノスタシス',
@@ -146,7 +144,6 @@ export const members = [
       instagram: '@aqr_fumi',
       instagramUrl: 'https://instagram.com/aqr_fumi',
     },
-    note: '東中神のアーケード、夕方17時の蛍光灯が一番きれい。リハ前に団地の下で缶コーヒーを飲んでから立川へ向かう。',
     tracksTaste: 'City Pop / Neo-Acoustic / 90s Shibuya-kei – Indie Pop',
     tracks: [
       'Lamp — ゆめうつつ',
@@ -185,7 +182,6 @@ export const members = [
       instagram: '@aqr_sena',
       instagramUrl: 'https://instagram.com/aqr_sena',
     },
-    note: '北口がどんどん白くて大きな箱になっていくのを、南口の踏切から見ている。変わる街で変わらない声を鳴らしたい。',
     tracksTaste: 'Breakbeats / UK Garage / JP Hip-Hop & Mixture',
     tracks: [
       'パソコン音楽クラブ — Day After Day',
@@ -224,7 +220,6 @@ export const members = [
       instagram: '@aqr_rei',
       instagramUrl: 'https://instagram.com/aqr_rei',
     },
-    note: '八清ロータリーの噴水まわり、夜の残響が妙にいい。次のインタールードにフィールドレコーディングを混ぜるか迷っている。',
     tracksTaste: 'IDM / Modular Synth / Lo-Fi Electro',
     tracks: [
       'Boards of Canada — Roygbiv',

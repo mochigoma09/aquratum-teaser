@@ -25,3 +25,22 @@
 
 ## Blockers
 - なし
+
+## 2026-12-15 モーション・ローディング強化
+- `IntroLoader.vue` 新設（セッション初回のみ・約2秒・クリック/Enter/Escでスキップ・reduced-motionでは非表示）。5層の地層帯＋水位線が DEPTH 150m→000m を上昇、000m到達で帯が左右交互に抜けてヒーローへ受け渡す。
+- `HeroSection.vue`：KVを5水平スライス化。入場時は左右交互から揃い、スクロールで層ごとに横ずれ＋パララックス。`StrataWordmark.vue`（ロゴの上下層を CSS 変数で動かせるSVG）で組み上がり演出。
+- `TrackTicker.vue`：収録曲名のスクロール連動横流れ帯（自動再生なし）。
+- `v-reveal` ディレクティブ（fade / mask / image / line）を全ページに適用。clip-path系は親要素を監視し、高速スクロールで飛ばした要素はスクロール時に表示済みにする。
+- `MemberCard.vue`：ホバー/フォーカスでライブ写真が下から立ち上がる。
+- `FooterSection.vue`：最下端に近づくほど上下層が揃う大ロゴ。`GlobalHeader.vue`：深度プログレス線・ナビ下線アニメ。
+- ページ遷移（out-in、0.28s退場）。scrollBehavior を退場後に実行。
+
+### 背景モーション監査記録（追記）
+- 既存 `DepthTelemetry.vue` の地色推移は変更なし。追加の連動演出：ヒーロースライス（scrollY / hero高さ）、曲名帯（帯の画面内通過率）、フッターロゴ（文書末尾までの残距離）、ヘッダー深度線（`--p`）。
+- 確認位置：PC 1440×900 / SP 390×844 で 0%・中盤・100% を実描画で確認。reduced-motion はコード上で全演出を静止（ブラウザでのメディアエミュレートは未実施）。
+
+## 2026-12-15 受賞水準ループ（R1〜R8）
+- 別エージェント採点：R1 6.4 → R4 7.6 → R6 8.1 → R8 平均8.6／加重8.55で合格（全項目8以上）。
+- 主な追加：FV左の断面図帯（5段沈降色・深度ラベル・リンク）、MEMBERSを「1人＝1層」化（担当色の面・本人NOTE一文・ホバーで担当色の水位→ライブ写真）、NEWSを深度年表化（ARCHIVE DEPTH・日数比例の行間）、SPメニュー先頭にNEXT LIVE、和文の文節改行・palt。
+- reduced-motion 時も地色は light / deep の2段で切替（遷移アニメなし）。
+- 未実測：SP Slow 4G の Lighthouse、reduced-motion 実描画、モーション録画（DevToolsで要確認）。PC devでは CLS 0 / LCP 1.37s。

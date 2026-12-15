@@ -11,7 +11,7 @@
       <div class="w-full max-w-lg bg-[#F3F2EE] text-[#0F1722] border border-[#3B4652]/40 p-6 sm:p-8 space-y-5">
         <div class="flex items-start justify-between border-b border-[#3B4652]/25 pb-3">
           <div>
-            <p class="font-mono text-[10px] tracking-[0.22em] text-[#475569]">PROJECT SPECIFICATION</p>
+            <p class="font-mono text-[11px] tracking-[0.22em] text-[#475569]">PROJECT SPECIFICATION</p>
             <h2 id="about-project-title" class="text-base sm:text-lg font-medium mt-1">
               About This Project
             </h2>
@@ -37,7 +37,7 @@
           </p>
         </div>
 
-        <div class="pt-3 border-t border-[#3B4652]/20 flex items-center justify-between font-mono text-[10px] text-[#475569]">
+        <div class="pt-3 border-t border-[#3B4652]/20 flex items-center justify-between font-mono text-[11px] text-[#475569]">
           <span>STACK: Vue 3 + Vite + Tailwind CSS (Zero-Cost Static)</span>
           <button
             type="button"

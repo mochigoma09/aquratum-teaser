@@ -102,10 +102,12 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior(to, from, savedPosition) {
-    if (savedPosition) {
-      return savedPosition
-    }
-    return { top: 0 }
+    const target = savedPosition || { top: 0 }
+    if (to.path === from.path) return target
+    // ページ遷移の退場アニメーション（0.28s）が終わってから位置を戻す
+    return new Promise((resolve) => {
+      window.setTimeout(() => resolve(target), 300)
+    })
   },
 })
 

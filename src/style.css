@@ -11,6 +11,9 @@
   --fg-muted: #334155;
   --line-subtle: rgba(59, 70, 82, 0.22);
   --surface-panel: rgba(255, 255, 255, 0.74);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --logo: #1B4850;
 }
 
 [data-depth-phase='deep'] {
@@ -19,7 +22,15 @@
   --fg-muted: #A8B6C6;
   --line-subtle: rgba(159, 179, 194, 0.26);
   --surface-panel: rgba(15, 23, 34, 0.72);
+  --logo: #F3F2EE;
 }
+
+/* ロゴ（EchoLogo）の各層の進み具合。0→1 を transition で補間できるよう型を登録 */
+@property --echo-a { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --echo-1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --echo-2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --echo-3 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --echo-word { syntax: '<number>'; inherits: true; initial-value: 1; }
 
 @layer base {
   html {
@@ -41,10 +52,43 @@
     text-wrap: balance;
   }
 
+  ::selection {
+    background: #9fb3c2;
+    color: #0f1722;
+  }
+
   :focus-visible {
     outline: 2px solid #9FB3C2;
     outline-offset: 2px;
   }
+}
+
+/* 和文の文節単位折り返し（対応ブラウザのみ） */
+.jp-phrase {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+/* 矢印リンク：下線が右へ抜けて左から戻る */
+.arrow-link {
+  position: relative;
+  display: inline-flex;
+  padding-bottom: 3px;
+}
+.arrow-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-out);
+}
+.group:hover .arrow-link::after,
+.arrow-link:hover::after {
+  transform: scaleX(0);
 }
 
 /* 右クリック・長押しによるアーティスト写真保護 */
@@ -70,30 +114,121 @@ img.protected-photo {
   -webkit-mask-image: linear-gradient(
     to right,
     #000 0%,
-    #000 calc(50% - 540px),
-    transparent calc(50% - 500px),
-    transparent calc(50% + 500px),
-    #000 calc(50% + 540px),
+    #000 calc(50% - 600px),
+    transparent calc(50% - 570px),
+    transparent calc(50% + 570px),
+    #000 calc(50% + 600px),
     #000 100%
   );
   mask-image: linear-gradient(
     to right,
     #000 0%,
-    #000 calc(50% - 540px),
-    transparent calc(50% - 500px),
-    transparent calc(50% + 500px),
-    #000 calc(50% + 540px),
+    #000 calc(50% - 600px),
+    transparent calc(50% - 570px),
+    transparent calc(50% + 570px),
+    #000 calc(50% + 600px),
     #000 100%
   );
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1240px) {
   .stratum-side-bands {
     display: none;
   }
 }
 
+/* スクロール登場演出（v-reveal）：全演出で同一イージング・同一テンポ */
+.rv {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.9s var(--ease-out) var(--rv-d, 0ms),
+    transform 1.1s var(--ease-out) var(--rv-d, 0ms);
+}
+.rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 見出し：水面から浮かぶように下端からマスクを開く */
+.rv[data-rv='mask'] {
+  opacity: 1;
+  transform: translate3d(0, 0.35em, 0);
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 1.1s var(--ease-out) var(--rv-d, 0ms),
+    transform 1.1s var(--ease-out) var(--rv-d, 0ms);
+}
+.rv[data-rv='mask'].is-in {
+  transform: none;
+  clip-path: inset(0 0 -0.2em 0);
+}
+
+/* 地層見出し：自身の内部で動かすため外側は動かさない */
+.rv[data-rv='strata'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* 写真：下から水位が上がるように開き、内側の画像は少し引く */
+.rv[data-rv='image'] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.3s var(--ease-inout) var(--rv-d, 0ms);
+}
+.rv[data-rv='image'] img {
+  transform: scale(1.14);
+  transition: transform 1.8s var(--ease-out) var(--rv-d, 0ms);
+}
+.rv[data-rv='image'].is-in {
+  clip-path: inset(0 0 0 0);
+}
+.rv[data-rv='image'].is-in img {
+  transform: scale(1);
+}
+
+/* 罫線：左から引かれる */
+.rv[data-rv='line'] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.2s var(--ease-inout) var(--rv-d, 0ms);
+}
+.rv[data-rv='line'].is-in {
+  transform: scaleX(1);
+}
+
+/* ページ遷移：地層が一枚ずれるように、わずかに横へ抜けて入れ替わる */
+.page-enter-active {
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
+.page-leave-active {
+  transition:
+    opacity 0.28s var(--ease-inout),
+    transform 0.28s var(--ease-inout);
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translate3d(0, -12px, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .rv,
+  .rv[data-rv] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .rv img {
+    transform: none !important;
+  }
   .stratum-bg-layer {
     transition: none !important;
   }

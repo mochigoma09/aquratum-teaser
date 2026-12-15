@@ -21,8 +21,7 @@ function selectRelease(id) {
   <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-12">
     <header class="border-b pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4" style="border-color: var(--line-subtle);">
       <div class="space-y-2">
-        <p class="font-mono text-[11px] tracking-[0.22em] text-[var(--fg-muted)]">05 / DISCOGRAPHY</p>
-        <h1 class="text-2xl sm:text-4xl font-normal tracking-tight text-[var(--fg-primary)]">
+        <h1 v-reveal:mask="90" class="text-2xl sm:text-4xl font-normal tracking-tight text-[var(--fg-primary)]">
           Discography
         </h1>
       </div>
@@ -34,14 +33,15 @@ function selectRelease(id) {
     <div class="grid lg:grid-cols-[320px_1fr] gap-10 items-start">
       <!-- 左：作品セレクタ（全3作） -->
       <div class="space-y-3">
-        <p class="font-mono text-[10px] tracking-[0.2em] text-[var(--fg-muted)]">
-          SELECT RELEASE（ジャケット選択でスリーブ展開）
+        <p class="font-mono text-[11px] tracking-[0.2em] text-[var(--fg-muted)]">
+          RELEASES
         </p>
 
         <div class="divide-y border-y" style="border-color: var(--line-subtle);">
           <button
-            v-for="item in discographyList"
+            v-for="(item, idx) in discographyList"
             :key="item.id"
+            v-reveal="idx * 80"
             type="button"
             class="w-full text-left py-3.5 px-3 flex items-center gap-4 transition-colors border-[var(--line-subtle)]"
             :class="selected.id === item.id
@@ -57,13 +57,13 @@ function selectRelease(id) {
               class="w-16 h-16 object-cover border border-slate-500/30 shrink-0"
             />
             <div class="min-w-0 space-y-1">
-              <div class="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] opacity-75">
+              <div class="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] opacity-75">
                 <span>{{ item.catalogNo }}</span>
                 <span>/</span>
                 <span>{{ item.releaseDate }}</span>
               </div>
               <p class="text-sm font-medium truncate">{{ item.title }}</p>
-              <p class="font-mono text-[10px] opacity-75">{{ item.badge }}</p>
+              <p class="font-mono text-[11px] opacity-75">{{ item.badge }}</p>
             </div>
           </button>
         </div>
@@ -114,7 +114,7 @@ function selectRelease(id) {
 
           <!-- メタ情報 -->
           <div class="space-y-3">
-            <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.16em]">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.16em]">
               <span class="px-2 py-0.5 bg-[#0F1722] text-[#F3F2EE]">{{ selected.badge }}</span>
               <span
                 v-for="fmt in selected.formats"
@@ -161,7 +161,7 @@ function selectRelease(id) {
 
         <!-- 音源試聴プレイヤー（audioUrl存在時のみ描画） -->
         <div v-if="selected.audioUrl" class="pt-4 border-t" style="border-color: var(--line-subtle);">
-          <p class="font-mono text-[10px] tracking-[0.18em] text-[var(--fg-muted)] mb-2">PREVIEW AUDIO</p>
+          <p class="font-mono text-[11px] tracking-[0.18em] text-[var(--fg-muted)] mb-2">PREVIEW AUDIO</p>
           <audio :src="selected.audioUrl" controls class="w-full" />
         </div>
 
@@ -179,7 +179,7 @@ function selectRelease(id) {
                 <span class="text-[var(--fg-primary)] truncate">{{ track.title }}</span>
                 <span
                   v-if="track.isInst"
-                  class="font-mono text-[9px] tracking-[0.14em] px-1.5 py-0.5 border text-[var(--fg-muted)] shrink-0"
+                  class="font-mono text-[10px] tracking-[0.14em] px-1.5 py-0.5 border text-[var(--fg-muted)] shrink-0"
                   style="border-color: var(--line-subtle);"
                 >
                   INST
@@ -193,11 +193,11 @@ function selectRelease(id) {
         <!-- ライナーノーツ＆クレジット -->
         <div class="grid md:grid-cols-2 gap-6 pt-2 text-xs sm:text-sm leading-relaxed">
           <div class="space-y-1.5">
-            <h3 class="font-mono text-[10px] tracking-[0.18em] text-[var(--fg-muted)]">LINER NOTES</h3>
+            <h3 class="font-mono text-[11px] tracking-[0.18em] text-[var(--fg-muted)]">LINER NOTES</h3>
             <p class="text-[var(--fg-secondary)]">{{ selected.linerNotes }}</p>
           </div>
           <div class="space-y-1.5">
-            <h3 class="font-mono text-[10px] tracking-[0.18em] text-[var(--fg-muted)]">CREDITS</h3>
+            <h3 class="font-mono text-[11px] tracking-[0.18em] text-[var(--fg-muted)]">CREDITS</h3>
             <p class="font-mono text-[11px] leading-relaxed text-[var(--fg-muted)]">{{ selected.credits }}</p>
           </div>
         </div>

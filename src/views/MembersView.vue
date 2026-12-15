@@ -20,8 +20,7 @@ function getPhoto(member) {
     <!-- グループ概要ヘッダ（集合KV + 3行プロフィール + 運営/レーベル） -->
     <header class="border-b pb-8 space-y-6" style="border-color: var(--line-subtle);">
       <div class="space-y-2">
-        <p class="font-mono text-[11px] tracking-[0.22em] text-[var(--fg-muted)]">04 / PROFILE</p>
-        <h1 class="text-2xl sm:text-4xl font-normal tracking-tight text-[var(--fg-primary)]">
+        <h1 v-reveal:mask="90" class="text-2xl sm:text-4xl font-normal tracking-tight text-[var(--fg-primary)]">
           Group &amp; Members
         </h1>
       </div>
@@ -50,11 +49,11 @@ function getPhoto(member) {
 
           <dl class="pt-3 border-t grid grid-cols-2 gap-4 font-mono text-[11px]" style="border-color: var(--line-subtle);">
             <div>
-              <dt class="text-[10px] tracking-[0.16em] text-[var(--fg-muted)]">MANAGEMENT</dt>
+              <dt class="text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">MANAGEMENT</dt>
               <dd class="mt-0.5 text-[var(--fg-primary)]">{{ groupProfile.agency }}</dd>
             </div>
             <div>
-              <dt class="text-[10px] tracking-[0.16em] text-[var(--fg-muted)]">LABEL</dt>
+              <dt class="text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">LABEL</dt>
               <dd class="mt-0.5 text-[var(--fg-primary)]">{{ groupProfile.label }}</dd>
             </div>
           </dl>
@@ -64,9 +63,7 @@ function getPhoto(member) {
 
     <!-- 写真モード一括切替バー -->
     <div class="flex flex-wrap items-center justify-between gap-4">
-      <p class="font-mono text-[11px] tracking-[0.18em] text-[var(--fg-muted)]">
-        MEMBERS (05) — クリックで個別プロフィール / NOTE・5 TRACKSへ
-      </p>
+      <p class="font-mono text-[11px] tracking-[0.18em] text-[var(--fg-muted)]">MEMBERS (05)</p>
 
       <div class="flex gap-1.5 font-mono text-[11px]" role="tablist" aria-label="表示写真モード">
         <button
@@ -90,8 +87,9 @@ function getPhoto(member) {
     <!-- メンバー5名グリッド（上段2＋見出しではなく、PC 3+2 リズム配置） -->
     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
       <MemberCard
-        v-for="m in members"
+        v-for="(m, idx) in members"
         :key="m.id"
+        v-reveal="(idx % 3) * 90"
         :member="m"
         source="profile"
         :photo-src="getPhoto(m).src"

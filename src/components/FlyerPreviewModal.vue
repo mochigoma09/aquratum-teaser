@@ -49,22 +49,22 @@
         >
           <div class="flex items-start justify-between border-b border-[#0F1722] pb-3.5">
             <div>
-              <p class="font-mono text-[9px] tracking-[0.22em] text-[#475569]">
-                {{ event.tierLabel }} / {{ event.typeLabel }}
+              <p class="font-mono text-[10px] tracking-[0.22em] text-[#475569]">
+                {{ event.typeLabel }}
               </p>
               <p class="font-mono text-4xl sm:text-[42px] font-light tracking-tight leading-none mt-1.5">
                 {{ event.date.slice(5) }}
                 <span class="text-sm font-normal ml-1 align-top">{{ event.weekday }}</span>
               </p>
             </div>
-            <div class="text-right font-mono text-[10px] leading-relaxed text-[#334155]">
+            <div class="text-right font-mono text-[11px] leading-relaxed text-[#334155]">
               <div>OPEN {{ event.open }}</div>
               <div>START {{ event.start }}</div>
             </div>
           </div>
 
           <div class="flex flex-col justify-center space-y-2.5">
-            <p class="font-mono text-[9px] tracking-[0.22em] text-[#475569] uppercase">
+            <p class="font-mono text-[10px] tracking-[0.22em] text-[#475569] uppercase">
               {{ event.subtitle }}
             </p>
             <h3 class="text-lg sm:text-xl font-medium tracking-tight leading-snug">
@@ -76,7 +76,7 @@
           </div>
 
           <div class="border-y border-[#3B4652]/30 py-3">
-            <p class="font-mono text-[9px] tracking-[0.2em] text-[#475569] mb-1">LINEUP / ACT</p>
+            <p class="font-mono text-[10px] tracking-[0.2em] text-[#475569] mb-1">LINEUP / ACT</p>
             <p class="text-xs sm:text-sm font-medium tracking-wide leading-relaxed">
               {{ event.acts.join('  /  ') }}
             </p>
@@ -84,8 +84,8 @@
 
           <div class="space-y-1.5 text-[11px]">
             <p class="font-mono text-[#0F1722]">{{ event.price.summary }}</p>
-            <p v-if="event.bonus" class="text-[10px] text-[#334155]">特典：{{ event.bonus }}</p>
-            <div class="flex items-center justify-between pt-2 border-t border-[#3B4652]/25 font-mono text-[10px] text-[#475569]">
+            <p v-if="event.bonus" class="text-[11px] text-[#334155]">特典：{{ event.bonus }}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-[#3B4652]/25 font-mono text-[11px] text-[#475569]">
               <span>TICKET: {{ event.ticket.vendor }}</span>
               <span class="tracking-[0.24em] text-[#0F1722] font-normal">aquratum</span>
             </div>
@@ -99,11 +99,11 @@
         >
           <div class="border-b border-slate-700 pb-3.5 flex items-baseline justify-between">
             <div>
-              <p class="font-mono text-[9px] tracking-[0.22em] text-[#9FB3C2]">TIME TABLE</p>
+              <p class="font-mono text-[10px] tracking-[0.22em] text-[#9FB3C2]">TIME TABLE</p>
               <p class="font-mono text-xl font-light mt-1">{{ event.date }} ({{ event.weekday }})</p>
               <p class="text-xs text-slate-300 mt-0.5">{{ event.venue.name }}</p>
             </div>
-            <span class="font-mono text-[10px] text-slate-400">OPEN {{ event.open }}</span>
+            <span class="font-mono text-[11px] text-slate-400">OPEN {{ event.open }}</span>
           </div>
 
           <div class="my-auto py-3 space-y-2">
@@ -123,7 +123,7 @@
             </p>
           </div>
 
-          <div class="pt-3 border-t border-slate-700 space-y-1 font-mono text-[10px] text-slate-300">
+          <div class="pt-3 border-t border-slate-700 space-y-1 font-mono text-[11px] text-slate-300">
             <div>STAGE: {{ event.appearance }}</div>
             <div>MERCH: {{ event.merch.type }} {{ event.merch.time }}</div>
           </div>

@@ -28,11 +28,13 @@
 
   <!-- 画面右端 1px垂直テレメトリゲージ (DEPTH: 000m〜150m, 1280px以上で本文レーン外に配置) -->
   <aside
-    class="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3 pointer-events-none select-none"
+    class="hidden xl:flex fixed right-3 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3 px-1.5 py-3 pointer-events-none select-none transition-opacity duration-500"
+    :class="pastFirstView ? 'opacity-100' : 'opacity-0'"
+    style="background-color: color-mix(in srgb, var(--bg-current) 82%, transparent);"
     aria-hidden="true"
   >
     <span
-      class="font-mono text-[10px] tracking-[0.2em] [writing-mode:vertical-rl]"
+      class="font-mono text-[11px] tracking-[0.2em] [writing-mode:vertical-rl]"
       :class="isDeep ? 'text-slate-200' : 'text-slate-700'"
     >
       DEPTH: {{ depthText }}m
@@ -47,12 +49,6 @@
         :style="{ height: `${Math.min(100, Math.max(5, progress * 100))}%` }"
       />
     </div>
-    <span
-      class="font-mono text-[9px] tracking-[0.18em] [writing-mode:vertical-rl]"
-      :class="isDeep ? 'text-slate-300' : 'text-slate-700'"
-    >
-      {{ routeCode }}
-    </span>
   </aside>
 </template>
 
@@ -63,6 +59,7 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 const progress = ref(0)
 const reducedMotion = ref(false)
+const pastFirstView = ref(false)
 
 // 0.0〜1.0 のスクロール進捗に対して #F4F5F7 -> #D0D9E2 -> #233040 -> #0F1722 を線形補間
 const STOPS = [
@@ -88,29 +85,16 @@ function interpolateColor(t) {
   return '#0F1722'
 }
 
-const isDeep = computed(() => !reducedMotion.value && progress.value >= 0.47)
+const isDeep = computed(() => progress.value >= 0.47)
 const depthMeters = computed(() => Math.round(progress.value * 150))
 const depthText = computed(() => String(depthMeters.value).padStart(3, '0'))
-
-const routeCode = computed(() => {
-  const p = route.path
-  if (p === '/') return '01_HOM'
-  if (p.startsWith('/news')) return '02_NWS'
-  if (p.startsWith('/schedule')) return '03_SCH'
-  if (p.startsWith('/profile')) return '04_PRF'
-  if (p.startsWith('/discography')) return '05_DSC'
-  if (p.startsWith('/goods')) return '06_GDS'
-  if (p.startsWith('/rule')) return '07_RUL'
-  if (p.startsWith('/contact')) return '08_CNT'
-  return '00_AQR'
-})
 
 function syncCssVariables() {
   const root = document.documentElement
   const p = reducedMotion.value ? 0 : progress.value
   root.style.setProperty('--p', p.toFixed(4))
   root.style.setProperty('--drift', `${(p * 120).toFixed(1)}px`)
-  root.style.setProperty('--bg-current', interpolateColor(p))
+  root.style.setProperty('--bg-current', interpolateColor(reducedMotion.value ? (isDeep.value ? 1 : 0) : progress.value))
   root.dataset.depthPhase = isDeep.value ? 'deep' : 'light'
 }
 
@@ -118,6 +102,7 @@ function updateScroll() {
   const doc = document.documentElement
   const max = doc.scrollHeight - doc.clientHeight
   progress.value = max > 40 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+  pastFirstView.value = route.path !== '/' || window.scrollY > window.innerHeight * 0.6
   syncCssVariables()
 }
 

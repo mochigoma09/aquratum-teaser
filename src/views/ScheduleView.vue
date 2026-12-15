@@ -48,13 +48,9 @@ function getStatusBadgeClass(event) {
   <div class="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-12">
     <header class="border-b pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-5" style="border-color: var(--line-subtle);">
       <div class="space-y-2">
-        <p class="font-mono text-[11px] tracking-[0.22em] text-[var(--fg-muted)]">03 / SCHEDULE</p>
-        <h1 class="text-2xl sm:text-4xl font-normal tracking-tight text-[var(--fg-primary)]">
+        <h1 v-reveal:mask="90" class="text-2xl sm:text-4xl font-normal tracking-tight text-[var(--fg-primary)]">
           Live Schedule
         </h1>
-        <p class="text-xs sm:text-sm text-[var(--fg-secondary)]">
-          多摩ホーム拠点（立川BABEL）〜都心ライブハウス・昭島リリースイベント公演情報
-        </p>
       </div>
 
       <div class="flex flex-wrap gap-1.5 font-mono text-[11px]" role="tablist" aria-label="開催月フィルタ">
@@ -83,8 +79,9 @@ function getStatusBadgeClass(event) {
 
       <div class="divide-y border-b" style="border-color: var(--line-subtle);">
         <article
-          v-for="event in group.events"
+          v-for="(event, idx) in group.events"
           :key="event.id"
+          v-reveal="Math.min(idx, 6) * 70"
           class="py-6 sm:py-7 grid md:grid-cols-[150px_1fr_auto] gap-5 md:gap-7 items-start border-[var(--line-subtle)]"
         >
           <!-- 左：日付・曜日・種別 -->
@@ -94,12 +91,9 @@ function getStatusBadgeClass(event) {
                 {{ event.date.slice(5) }}
                 <span class="text-xs font-normal ml-1 text-[var(--fg-muted)]">{{ event.weekday }}</span>
               </p>
-              <p class="font-mono text-[10px] tracking-[0.14em] text-[var(--fg-muted)] mt-1">
-                {{ event.tierLabel }}
-              </p>
             </div>
 
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] tracking-[0.14em] md:mt-2">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] tracking-[0.14em] md:mt-2">
               <span class="px-2 py-0.5 border text-[var(--fg-secondary)]" style="border-color: var(--line-subtle);">
                 {{ event.typeLabel }}
               </span>
@@ -177,6 +171,7 @@ function getStatusBadgeClass(event) {
                 DETAIL →
               </router-link>
               <button
+                v-if="event.status !== 'TBA'"
                 type="button"
                 class="px-2 py-1.5 border text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors tracking-[0.1em]"
                 style="border-color: var(--line-subtle);"
@@ -185,6 +180,7 @@ function getStatusBadgeClass(event) {
                 FLYER
               </button>
               <button
+                v-if="event.status !== 'TBA'"
                 type="button"
                 class="px-2 py-1.5 border text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors tracking-[0.1em]"
                 style="border-color: var(--line-subtle);"

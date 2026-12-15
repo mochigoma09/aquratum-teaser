@@ -16,8 +16,7 @@ const filteredNews = computed(() => {
     <!-- ページヘッダ -->
     <header class="border-b pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-5" style="border-color: var(--line-subtle);">
       <div class="space-y-2">
-        <p class="font-mono text-[11px] tracking-[0.22em] text-[var(--fg-muted)]">02 / NEWS</p>
-        <h1 class="text-2xl sm:text-4xl font-normal tracking-tight text-[var(--fg-primary)]">
+        <h1 v-reveal:mask="90" class="text-2xl sm:text-4xl font-normal tracking-tight text-[var(--fg-primary)]">
           News &amp; Information
         </h1>
       </div>
@@ -45,8 +44,9 @@ const filteredNews = computed(() => {
     <!-- ヘアライン行リスト -->
     <ul class="divide-y border-b" style="border-color: var(--line-subtle);">
       <li
-        v-for="item in filteredNews"
+        v-for="(item, idx) in filteredNews"
         :key="item.id"
+        v-reveal="Math.min(idx, 6) * 70"
         class="border-[var(--line-subtle)]"
       >
         <router-link
@@ -56,7 +56,7 @@ const filteredNews = computed(() => {
           <div class="flex items-center gap-3 font-mono text-[11px]">
             <time class="text-[var(--fg-muted)]">{{ item.date }}</time>
             <span
-              class="px-2 py-0.5 text-[10px] tracking-[0.16em] border text-[var(--fg-secondary)]"
+              class="px-2 py-0.5 text-[11px] tracking-[0.16em] border text-[var(--fg-secondary)]"
               style="border-color: var(--line-subtle);"
             >
               {{ item.category }}
