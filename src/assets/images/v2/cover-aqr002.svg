@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <rect width="800" height="800" fill="#F3F2EE"/>
+  <!-- White Monolithic Box (Akishima North / Daikanyama) -->
+  <rect x="148" y="164" width="504" height="336" fill="#FFFFFF" stroke="#3B4652" stroke-opacity="0.28" stroke-width="1.2"/>
+  <line x1="148" y1="276" x2="652" y2="276" stroke="#9FB3C2" stroke-opacity="0.55" stroke-width="1"/>
+  <line x1="148" y1="388" x2="652" y2="388" stroke="#9FB3C2" stroke-opacity="0.55" stroke-width="1"/>
+  <line x1="316" y1="164" x2="316" y2="500" stroke="#3B4652" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="484" y1="164" x2="484" y2="500" stroke="#3B4652" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="0" y1="500" x2="800" y2="500" stroke="#2B3E50" stroke-width="1.5"/>
+  <text x="68" y="92" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="4" fill="#3B4652">DEEPWATER TAPES / AQR-002</text>
+  <text x="68" y="118" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="3" fill="#64748B">2ND SINGLE — 2025.11.22</text>
+  <text x="68" y="672" font-family="Noto Sans JP, sans-serif" font-size="38" font-weight="400" letter-spacing="3" fill="#0F1722">北口の白い箱</text>
+  <text x="68" y="706" font-family="Inter, sans-serif" font-size="15" font-weight="300" letter-spacing="4" fill="#475569">WHITE MONOLITH NORTH / aquratum</text>
+</svg>

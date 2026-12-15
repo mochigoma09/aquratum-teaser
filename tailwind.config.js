@@ -1,33 +1,36 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    "./index.html",
-    "./src/**/*.{vue,js,ts,jsx,tsx}",
+    './index.html',
+    './src/**/*.{vue,js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Inter"', '"Noto Sans JP"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
       colors: {
-        abyssal: {
-          900: '#050a14',
-          800: '#0a1428',
-          700: '#0f1e3c',
+        'base-white': '#F3F2EE',
+        'surface-top': '#F4F5F7',
+        slate: {
+          brand: '#3B4652',
         },
-        'fossil-white': '#f0f4f8',
-        'wisteria-purple': '#a98db8',
-        'river-emerald': '#2d8a7c',
-        'stratum-amber': '#d99e55',
+        'pale-blue': '#9FB3C2',
+        deep: '#0F1722',
+        member: {
+          shizuku: '#2B3E50',
+          nagi: '#E8E6DF',
+          fumi: '#7D6E87',
+          sena: '#4A6B5D',
+          rei: '#A67B5B',
+        },
       },
-      animation: {
-        'float': 'floating 6s ease-in-out infinite',
+      borderRadius: {
+        none: '0px',
+        xs: '2px',
       },
-      keyframes: {
-        floating: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
-        }
-      }
     },
   },
   plugins: [],
 }
-

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <rect width="800" height="800" fill="#EAECEF"/>
+  <rect x="36" y="36" width="728" height="728" stroke="#3B4652" stroke-opacity="0.22" stroke-width="1"/>
+  <!-- Ome Line Crossing & Subsurface Stratum Abstract Lines -->
+  <line x1="36" y1="432" x2="764" y2="432" stroke="#3B4652" stroke-width="1.5"/>
+  <line x1="36" y1="438" x2="764" y2="438" stroke="#3B4652" stroke-opacity="0.45" stroke-width="0.75"/>
+  <line x1="36" y1="560" x2="764" y2="260" stroke="#9FB3C2" stroke-width="1.25"/>
+  <line x1="36" y1="572" x2="764" y2="272" stroke="#3B4652" stroke-opacity="0.3" stroke-width="0.75"/>
+  <circle cx="486" cy="371" r="4.5" fill="#2B3E50"/>
+  <text x="68" y="92" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="4" fill="#3B4652">DEEPWATER TAPES / AQR-001</text>
+  <text x="68" y="118" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="3" fill="#64748B">1ST DIGITAL SINGLE — 2025.06.14</text>
+  <text x="68" y="672" font-family="Noto Sans JP, sans-serif" font-size="38" font-weight="400" letter-spacing="3" fill="#0F1722">水脈と踏切</text>
+  <text x="68" y="706" font-family="Inter, sans-serif" font-size="15" font-weight="300" letter-spacing="4" fill="#475569">AQUIFER &amp; CROSSING / aquratum</text>
+</svg>

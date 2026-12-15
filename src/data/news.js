@@ -1,68 +1,58 @@
-export const news = [
-    {
-        id: 'n001',
-        date: '2025.12.24',
-        category: 'RELEASE',
-        categoryColor: 'bg-blue-500',
-        title: '1st Digital Single「Abyssal Breath」配信開始',
-        content: `
-            <p>Aquratum 待望のデビューシングル「Abyssal Breath」が各音楽配信サイトにて配信開始いたしました。</p>
-            <p>深海をイメージしたアンビエントな導入から、エモーショナルなサビへと展開する、グループの世界観を決定づける一曲です。</p>
-            <br>
-            <p><strong>配信サイト一覧</strong></p>
-            <p><a href="#" class="text-cyan-400 hover:underline">Apple Music</a></p>
-            <p><a href="#" class="text-cyan-400 hover:underline">Spotify</a></p>
-            <p><a href="#" class="text-cyan-400 hover:underline">Amazon Music</a></p>
-            <br>
-            <p>ぜひお聴きください。</p>
-        `,
-        image: null // Optional: add image path if available
-    },
-    {
-        id: 'n002',
-        date: '2025.12.20',
-        category: 'EVENT',
-        categoryColor: 'bg-green-500',
-        title: 'デビュー記念イベント「The First Drop」開催決定！',
-        content: `
-            <p>Aquratumのお披露目イベント「The First Drop」の開催が決定いたしました。</p>
-            <p>メンバー5人によるパフォーマンスの初披露に加え、トークセッションや特典会も予定しております。</p>
-            <br>
-            <p><strong>日時</strong></p>
-            <p>2026年1月15日（木）</p>
-            <p>OPEN 18:00 / START 19:00</p>
-            <br>
-            <p><strong>会場</strong></p>
-            <p>昭島市民会館（KOTORIホール）</p>
-            <br>
-            <p>チケット情報は後日公開いたします。</p>
-        `,
-        image: null
-    },
-    {
-        id: 'n003',
-        date: '2025.12.15',
-        category: 'MEDIA',
-        categoryColor: 'bg-purple-500',
-        title: 'Webメディア「Idol Deep Dive」インタビュー掲載',
-        content: `
-            <p>ディープなアイドル情報を発信するWebメディア「Idol Deep Dive」に、Aquratumのインタビューが掲載されました。</p>
-            <p>結成の経緯から、コンセプトである「深層地下水」に込めた想いまで、たっぷりと語っています。</p>
-            <br>
-            <p>記事はこちらからご覧ください。</p>
-            <p><a href="#" class="text-cyan-400 hover:underline">https://example.com/interview/aquratum</a></p>
-        `
-    },
-    {
-        id: 'n004',
-        date: '2025.12.01',
-        category: 'OTHER',
-        categoryColor: 'bg-gray-500',
-        title: '公式サイトオープンのお知らせ',
-        content: `
-            <p>Aquratum 公式サイトをオープンいたしました。</p>
-            <p>今後の活動情報やニュースはこちらで発信してまいります。</p>
-            <p>応援よろしくお願いいたします。</p>
-        `
-    }
-];
+/**
+ * NEWSマスタ（正本: v2設計書 §7.2 LIVE / RELEASE / INFO 実務文体）
+ * 2027.01.10 モリタウンリリイベおよび1st EP『Stratum 01』(AQR-003) と完全に整合
+ */
+export const newsList = [
+  {
+    id: '20261211-moritown',
+    date: '2026.12.11',
+    category: 'RELEASE',
+    title: '2027/1/10(日) 昭島モリタウン MOVIX前ガーデンステージにて1st EP『Stratum 01』発売記念フリーライブ開催決定',
+    summary: '新星堂昭島店特設ブースにて11:00よりCD販売開始。1部12:30／2部16:00の2部制・観覧無料にて開催いたします。',
+    relatedLink: { label: '公演詳細を確認する', to: '/schedule/20270110-moritown' },
+    body: [
+      '1st EP『Stratum 01』（品番：AQR-003）のリリースを記念し、2027年1月10日(日)に昭島モリタウン MOVIX前ガーデンステージにて観覧無料のミニライブ＆特典会（2部制）を開催いたします。',
+      '当日は11:00より新星堂昭島店 特設ブースにて対象CDの販売を開始いたします。1枚ご購入ごとに「優先観覧エリア入場整理券（整理番号ランダム）」および「リリイベ限定特典券2枚」をお渡しいたします。',
+      '商業施設オープンスペースでの開催となるため、コール・ジャンプ・踏み台の使用は全面禁止となります（静止画撮影のみ可）。ルールを守ってのご観覧に何卒ご協力をお願いいたします。',
+    ],
+  },
+  {
+    id: '20261205-dec-schedule',
+    date: '2026.12.05',
+    category: 'LIVE',
+    title: '12月後半公演タイムテーブル公開（12/16 新宿MARZ・12/19 下北沢＆吉祥寺NEPO・12/27 立川BABEL主催）',
+    summary: '12/19(土)は下北沢MOSAiC（昼）と吉祥寺NEPO 2マン（夜・プロジェクター映像演出回）の2回し開催となります。',
+    relatedLink: { label: 'SCHEDULE一覧へ', to: '/schedule' },
+    body: [
+      '2026年12月後半に出演する4公演の出演時間・物販時間およびお目当て入場特典を公開いたしました。',
+      '12月19日(土)夜公演・吉祥寺NEPO『TRANSPARENT LAYER』では、会場常設の壁2面プロジェクターを用いた45分ロングセットを披露いたします。同日昼の下北沢MOSAiC公演との2回し特典（2ショット写メ券）も実施いたします。',
+      'また、12月27日(日) 立川BABELでの定期主催スリーマン『DEEP LEVEL 09』では、U-22割チケット（前売 ¥1,500＋1D）およびご新規様向けのサインなしチェキ券進呈を実施いたします。各公演のご予約はSCHEDULEページよりご確認ください。',
+    ],
+  },
+  {
+    id: '20261129-stratum01',
+    date: '2026.11.29',
+    category: 'RELEASE',
+    title: '1st EP『Stratum 01』（AQR-003）会場物販・公式通販リリースおよびサブスク配信開始のお知らせ',
+    summary: '新曲「拝島ブルー」「ロータリーの残響」「終電後の多摩川」を含む全6トラック収録。初回プレス盤は白瀬なぎ撮影ZINE引換券封入。',
+    relatedLink: { label: 'DISCOGRAPHYで収録曲を見る', to: '/discography' },
+    body: [
+      '自主レーベル DEEPWATER TAPES より、aquratum 初のEP作品『Stratum 01』（品番：AQR-003 / 税込 ¥2,500）をリリースいたしました。',
+      'リード曲「拝島ブルー」、既発曲のニューミックス「北口の白い箱 (EP Mix)」、インストゥルメンタルを含む全6曲を収録。フィジカル盤は帯付きジュエルケース仕様となり、初回プレス分のみメンバー白瀬なぎ撮影によるフィルムZINE引換券を封入しております。',
+      '各サブスクリプションサービスでの配信も同時開始しております。DISCOGRAPHYページの各配信リンクよりお聴きください。',
+    ],
+  },
+  {
+    id: '20261120-rule-update',
+    date: '2026.11.20',
+    category: 'INFO',
+    title: '特典会レギュレーションおよびお手紙・差し入れ受取規定の明文化について',
+    summary: 'チェキ券の有効期限（購入月の翌々月末まで）・まとめ出し上限（1回3枚まで）・郵送窓口をRULEページへ集約いたしました。',
+    relatedLink: { label: 'RULE（観覧・特典会規約）へ', to: '/rule' },
+    body: [
+      'いつもaquratumを応援いただき誠にありがとうございます。動員増加に伴い、ご来場いただくすべてのお客様に安全かつ快適にお過ごしいただくため、観覧マナー・特典会レギュレーション・差し入れ規定をRULEページに明文化いたしました。',
+      '特典券（チェキ券）の有効期限は「購入月の翌々月末まで」、1回のお並びでのまとめ出しは「原則3枚まで」とさせていただきます。',
+      'また、メンバーへの直接のお手紙・プレゼントの手渡しは禁止としております。会場の物販スタッフまたはプレゼントBOXへお預けいただくか、CONTACTページ記載の事務局窓口宛にご郵送くださいますようお願いいたします。',
+    ],
+  },
+]

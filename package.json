@@ -1,11 +1,12 @@
 {
-  "name": "aquratum-teaser",
+  "name": "aquratum-official-v2",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp dist/index.html dist/404.html",
+    "build": "vite build && if [ \"${VITE_SKIP_404:-0}\" != \"1\" ]; then cp dist/index.html dist/404.html; fi",
+    "build:cf": "VITE_BASE=/ VITE_SKIP_404=1 vite build",
     "preview": "vite preview"
   },
   "dependencies": {

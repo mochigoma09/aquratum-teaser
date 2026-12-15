@@ -1,83 +1,55 @@
 <script setup>
-import { ref, onMounted } from 'vue';
-
-const isLoaded = ref(false);
-
-onMounted(() => {
-  setTimeout(() => {
-    isLoaded.value = true;
-  }, 1000);
-});
+import { groupProfile } from '../data/members'
+import BrandLogo from './BrandLogo.vue'
 </script>
 
 <template>
-  <section class="h-screen flex flex-col items-center justify-center relative overflow-hidden">
-    <!-- Bubble Particles -->
-    <div class="particles absolute inset-0 pointer-events-none">
-      <div v-for="n in 20" :key="n" class="bubble"></div>
+  <section class="border-b" style="border-color: var(--line-subtle);">
+    <!-- 5人集合キービジュアル（SP 3:2で5人全員の顔を収めつつ、PC 16:9全面ブリード） -->
+    <div class="relative w-full aspect-[3/2] sm:aspect-[16/9] max-h-[78vh] overflow-hidden bg-[#D8DFE7]">
+      <img
+        :src="groupProfile.heroKv"
+        :width="groupProfile.heroWidth"
+        :height="groupProfile.heroHeight"
+        alt="aquratum 5人集合キービジュアル（拝島水道橋・多摩川河川敷）"
+        fetchpriority="high"
+        decoding="async"
+        class="protected-photo w-full h-full object-cover object-[center_22%]"
+      />
+      <!-- 左下・下端のみに限定した局所コントラスト面（写真中央・顔・赤いアーチには暗幕をかけない） -->
+      <div
+        class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0F1722]/75 via-[#0F1722]/25 to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        class="absolute bottom-0 left-0 w-full sm:w-auto max-w-xl px-5 sm:px-8 pb-5 sm:pb-7 flex flex-col gap-1.5"
+      >
+        <BrandLogo tone="light" size="lg" />
+        <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] text-[#F3F2EE]/90">
+          PHOTO: {{ groupProfile.locationCredit }}
+        </p>
+      </div>
     </div>
 
-    <!-- Main Title -->
-    <h1 
-      class="text-6xl md:text-9xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 to-blue-500 z-10 animate-float transition-all duration-1000 delay-300 ease-out transform"
-      :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-    >
-      Aquratum
-    </h1>
-    <p 
-      class="mt-4 text-cyan-100/50 tracking-[0.5em] text-sm md:text-base z-10 transition-all duration-1000 delay-1000 ease-out transform"
-      :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-    >
-      DEEP STREAM IDOL UNIT
-    </p>
+    <!-- 写真直下の静かな公式3行プロフィール帯（非対称2カラム・ヘアライン罫） -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-11">
+      <div class="grid md:grid-cols-[240px_1fr] gap-5 md:gap-10 items-start">
+        <div class="space-y-1.5 font-mono text-[11px] tracking-[0.14em] text-[var(--fg-muted)]">
+          <p class="text-[var(--fg-primary)] font-medium">BIOGRAPHY / aquratum</p>
+          <p>SINCE {{ groupProfile.since }} / {{ groupProfile.originVenue }}</p>
+          <p>LABEL: {{ groupProfile.label }}</p>
+        </div>
+
+        <div class="space-y-1.5 text-sm sm:text-[15px] leading-[1.85] text-[var(--fg-primary)] max-w-2xl">
+          <p
+            v-for="(line, idx) in groupProfile.bioLines"
+            :key="idx"
+            :class="idx === 2 ? 'font-mono text-xs tracking-[0.12em] text-[var(--fg-muted)] pt-1.5' : ''"
+          >
+            {{ line }}
+          </p>
+        </div>
+      </div>
+    </div>
   </section>
 </template>
-
-<style scoped>
-.bubble {
-  position: absolute;
-  bottom: -20px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  animation: rise 10s infinite ease-in;
-}
-
-/* Generate random positions and sizes for bubbles */
-.bubble:nth-child(1) { left: 10%; width: 20px; height: 20px; animation-duration: 8s; animation-delay: 0s; }
-.bubble:nth-child(2) { left: 20%; width: 10px; height: 10px; animation-duration: 12s; animation-delay: 2s; }
-.bubble:nth-child(3) { left: 35%; width: 15px; height: 15px; animation-duration: 10s; animation-delay: 4s; }
-.bubble:nth-child(4) { left: 50%; width: 25px; height: 25px; animation-duration: 15s; animation-delay: 1s; }
-.bubble:nth-child(5) { left: 65%; width: 12px; height: 12px; animation-duration: 11s; animation-delay: 3s; }
-.bubble:nth-child(6) { left: 80%; width: 18px; height: 18px; animation-duration: 9s; animation-delay: 5s; }
-.bubble:nth-child(7) { left: 90%; width: 8px; height: 8px; animation-duration: 14s; animation-delay: 2s; }
-/* Add more randomization as needed */
-.bubble:nth-child(n+8) {
-  left: 50%; /* Just a fallback to avoid listing all 20 manually here for brevity, usually we'd use SCSS loop or inline styles */
-  width: 5px; height: 5px; opacity: 0;
-}
-
-@keyframes rise {
-  0% {
-    bottom: -20px;
-    transform: translateX(0);
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    bottom: 100vh;
-    transform: translateX(-20px);
-    opacity: 0;
-  }
-}
-
-.animate-float {
-    animation: float 6s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-</style>

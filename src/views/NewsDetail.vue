@@ -1,65 +1,70 @@
 <script setup>
-import { computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import { news } from '../data/news.js';
-import GlobalHeader from '../components/GlobalHeader.vue';
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { newsList } from '../data/news'
 
-const route = useRoute();
-const router = useRouter();
-
-const item = computed(() => news.find(n => n.id === route.params.id));
-
-const goBack = () => {
-    router.push('/news');
-};
+const route = useRoute()
+const item = computed(() => newsList.find((n) => n.id === route.params.id))
 </script>
 
 <template>
-    <div class="min-h-screen bg-slate-900 text-white relative">
-        <GlobalHeader />
-        
-        <!-- Background Elements -->
-        <div class="fixed inset-0 pointer-events-none">
-            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 to-black"></div>
-             <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03]"></div>
-        </div>
-
-        <main class="relative z-10 pt-32 px-6 max-w-3xl mx-auto pb-20" v-if="item">
-            <!-- Header -->
-            <div class="mb-12 border-b border-white/10 pb-8">
-                <div class="flex items-center gap-4 mb-6">
-                    <span 
-                        class="inline-block px-3 py-1 text-[10px] tracking-widest font-bold text-white rounded bg-slate-700"
-                        :class="{
-                            '!bg-blue-600': item.category === 'RELEASE',
-                            '!bg-red-600': item.category === 'LIVE',
-                            '!bg-green-600': item.category === 'EVENT',
-                            '!bg-purple-600': item.category === 'MEDIA'
-                        }"
-                    >
-                        {{ item.category }}
-                    </span>
-                    <time class="text-slate-400 font-mono tracking-wider">{{ item.date }}</time>
-                </div>
-                <h1 class="text-2xl md:text-4xl font-bold leading-relaxed tracking-wide">{{ item.title }}</h1>
-            </div>
-
-            <!-- Content -->
-            <div class="prose prose-invert prose-lg max-w-none text-slate-300 font-light leading-loose tracking-wide" v-html="item.content"></div>
-
-            <!-- Footer -->
-            <div class="mt-20 pt-10 border-t border-white/10 text-center">
-                <button 
-                    @click="goBack"
-                    class="px-8 py-3 border border-white/20 hover:bg-white hover:text-black transition-all tracking-[0.2em] text-sm"
-                >
-                    BACK TO LIST
-                </button>
-            </div>
-        </main>
-        
-        <div v-else class="pt-40 text-center text-slate-500">
-            Article not found.
-        </div>
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+    <div class="mb-8">
+      <router-link
+        to="/news"
+        class="font-mono text-[11px] tracking-[0.18em] text-[var(--fg-muted)] hover:text-[var(--fg-primary)]"
+      >
+        ← BACK TO NEWS
+      </router-link>
     </div>
+
+    <article v-if="item" class="space-y-8">
+      <header class="space-y-4 border-b pb-6" style="border-color: var(--line-subtle);">
+        <div class="flex items-center gap-3 font-mono text-xs">
+          <time class="text-[var(--fg-muted)]">{{ item.date }}</time>
+          <span
+            class="px-2 py-0.5 text-[10px] tracking-[0.16em] border text-[var(--fg-secondary)]"
+            style="border-color: var(--line-subtle);"
+          >
+            {{ item.category }}
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-medium leading-relaxed text-[var(--fg-primary)]">
+          {{ item.title }}
+        </h1>
+      </header>
+
+      <div class="space-y-5 text-sm sm:text-[15px] leading-[1.9] text-[var(--fg-secondary)]">
+        <p v-for="(paragraph, idx) in item.body" :key="idx">
+          {{ paragraph }}
+        </p>
+      </div>
+
+      <div
+        v-if="item.relatedLink"
+        class="pt-6 border-t flex flex-wrap items-center justify-between gap-4"
+        style="border-color: var(--line-subtle);"
+      >
+        <span class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">RELATED PAGE</span>
+        <router-link
+          :to="item.relatedLink.to"
+          class="font-mono text-xs tracking-[0.14em] px-4 py-2.5 bg-[#0F1722] text-[#F3F2EE] hover:bg-[#2B3E50] transition-colors"
+        >
+          {{ item.relatedLink.label }} →
+        </router-link>
+      </div>
+    </article>
+
+    <div v-else class="py-16 border-y text-center space-y-4" style="border-color: var(--line-subtle);">
+      <p class="font-mono text-xs tracking-[0.16em] text-[var(--fg-muted)]">404 / ARTICLE NOT FOUND</p>
+      <p class="text-sm text-[var(--fg-secondary)]">指定されたニュース記事が見つかりませんでした。</p>
+      <router-link
+        to="/news"
+        class="inline-block font-mono text-xs tracking-[0.16em] px-4 py-2 border"
+        style="border-color: var(--line-subtle);"
+      >
+        NEWS一覧へ戻る
+      </router-link>
+    </div>
+  </div>
 </template>

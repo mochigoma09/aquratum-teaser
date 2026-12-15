@@ -1,10 +1,27 @@
 <script setup>
+import DepthTelemetry from './components/DepthTelemetry.vue'
+import GlobalHeader from './components/GlobalHeader.vue'
+import FooterSection from './components/FooterSection.vue'
+import NextLivePill from './components/NextLivePill.vue'
+
+function handleContextMenu(event) {
+  if (event.target instanceof Element && event.target.closest('img.protected-photo')) {
+    event.preventDefault()
+  }
+}
 </script>
 
 <template>
-  <router-view></router-view>
+  <div
+    class="min-h-screen flex flex-col relative text-[var(--fg-primary)]"
+    @contextmenu="handleContextMenu"
+  >
+    <DepthTelemetry />
+    <GlobalHeader />
+    <main class="relative z-10 flex-1 pt-14 sm:pt-16">
+      <router-view />
+    </main>
+    <FooterSection />
+    <NextLivePill />
+  </div>
 </template>
-
-<style>
-/* Global resets or helpers if needed */
-</style>

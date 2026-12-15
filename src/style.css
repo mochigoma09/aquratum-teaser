@@ -3,16 +3,107 @@
 @tailwind utilities;
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  color-scheme: dark;
+  --p: 0;
+  --drift: 0px;
+  --bg-current: #F4F5F7;
+  --fg-primary: #0F1722;
+  --fg-secondary: #1E293B;
+  --fg-muted: #334155;
+  --line-subtle: rgba(59, 70, 82, 0.22);
+  --surface-panel: rgba(255, 255, 255, 0.74);
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background-color: #050a14; /* Abyssal Blue approx */
-  overflow-x: hidden;
+[data-depth-phase='deep'] {
+  --fg-primary: #F3F2EE;
+  --fg-secondary: #DAE2EC;
+  --fg-muted: #A8B6C6;
+  --line-subtle: rgba(159, 179, 194, 0.26);
+  --surface-panel: rgba(15, 23, 34, 0.72);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Noto Sans JP', system-ui, sans-serif;
+    background-color: var(--bg-current);
+    color: var(--fg-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: transparent;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9FB3C2;
+    outline-offset: 2px;
+  }
+}
+
+/* 右クリック・長押しによるアーティスト写真保護 */
+img.protected-photo {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* スクロール連動背景レイヤー（本文カラム裏には図形を入れず、PCでは外縁のみ地層バンドがドリフト） */
+/* background-color はスクロール進捗と完全同期させるため transition を付けない（文字色反転とのズレ防止） */
+.stratum-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg-current);
+}
+
+.stratum-side-bands {
+  position: absolute;
+  inset: 0;
+  /* PCでは中央1040pxの本文領域をマスクで完全に抜く（本文裏に図形を入れない） */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(50% - 540px),
+    transparent calc(50% - 500px),
+    transparent calc(50% + 500px),
+    #000 calc(50% + 540px),
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(50% - 540px),
+    transparent calc(50% - 500px),
+    transparent calc(50% + 500px),
+    #000 calc(50% + 540px),
+    #000 100%
+  );
+}
+
+@media (max-width: 1120px) {
+  .stratum-side-bands {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stratum-bg-layer {
+    transition: none !important;
+  }
+  .stratum-drift-shape {
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

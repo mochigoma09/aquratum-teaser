@@ -1,256 +1,254 @@
 <script setup>
-import { computed, ref, onMounted, onUnmounted } from 'vue';
-import { useRoute } from 'vue-router';
-import { members } from '../data/members.js';
-import GlobalHeader from '../components/GlobalHeader.vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { members } from '../data/members'
 
-const route = useRoute();
-const member = computed(() => members.find(m => m.id === route.params.id));
-const selectedImageIndex = ref(null);
-const currentSlide = ref(0);
-let slideInterval;
+const route = useRoute()
+const router = useRouter()
 
-const startSlideShow = () => {
-    slideInterval = setInterval(() => {
-        if (member.value && member.value.images.length > 0) {
-            currentSlide.value = (currentSlide.value + 1) % member.value.images.length;
-        }
-    }, 4000);
-};
+const currentIndex = computed(() => members.findIndex((m) => m.id === route.params.id))
+const member = computed(() => (currentIndex.value >= 0 ? members[currentIndex.value] : null))
 
-const stopSlideShow = () => {
-    clearInterval(slideInterval);
-};
+const activePhotoKey = ref('portrait')
+const activePhoto = computed(() => {
+  if (!member.value) return null
+  return member.value.photos.find((p) => p.key === activePhotoKey.value) || member.value.photos[0]
+})
 
-const openModal = (index) => {
-  selectedImageIndex.value = index;
-  stopSlideShow();
-  window.addEventListener('keydown', handleKeydown);
-};
+const prevMember = computed(() => {
+  if (currentIndex.value < 0) return null
+  return members[(currentIndex.value - 1 + members.length) % members.length]
+})
+const nextMember = computed(() => {
+  if (currentIndex.value < 0) return null
+  return members[(currentIndex.value + 1) % members.length]
+})
 
-const closeModal = () => {
-  selectedImageIndex.value = null;
-  startSlideShow();
-  window.removeEventListener('keydown', handleKeydown);
-};
-
-const nextImage = () => {
-  if (member.value && selectedImageIndex.value !== null) {
-    selectedImageIndex.value = (selectedImageIndex.value + 1) % member.value.images.length;
+const backTarget = computed(() => {
+  const from = route.query.from
+  if (from === 'profile' || from === 'members') {
+    return { path: '/profile', label: '← BACK TO PROFILE' }
   }
-};
-
-const prevImage = () => {
-  if (member.value && selectedImageIndex.value !== null) {
-    selectedImageIndex.value = (selectedImageIndex.value - 1 + member.value.images.length) % member.value.images.length;
+  if (from === 'home') {
+    return { path: '/', label: '← BACK TO HOME' }
   }
-};
+  return { path: '/profile', label: '← BACK TO PROFILE' }
+})
 
-const handleKeydown = (e) => {
-  if (e.key === 'ArrowRight') nextImage();
-  if (e.key === 'ArrowLeft') prevImage();
-  if (e.key === 'Escape') closeModal();
-};
+function goToMember(targetId) {
+  router.push({
+    path: `/profile/${targetId}`,
+    query: route.query.from ? { from: route.query.from } : undefined,
+  })
+}
+
+function onKeydown(e) {
+  if (e.target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return
+  if (e.key === 'ArrowLeft' && prevMember.value) {
+    goToMember(prevMember.value.id)
+  } else if (e.key === 'ArrowRight' && nextMember.value) {
+    goToMember(nextMember.value.id)
+  }
+}
+
+watch(
+  () => route.params.id,
+  () => {
+    activePhotoKey.value = 'portrait'
+  }
+)
 
 onMounted(() => {
-    startSlideShow();
-});
-
+  window.addEventListener('keydown', onKeydown)
+})
 onUnmounted(() => {
-    stopSlideShow();
-    window.removeEventListener('keydown', handleKeydown);
-});
-
-const backLink = computed(() => {
-  const from = route.query.from;
-  if (from === 'members') {
-    return { path: '/members', text: 'Back to Members' };
-  }
-  return { path: '/', text: 'Back to Top' };
-});
+  window.removeEventListener('keydown', onKeydown)
+})
 </script>
 
 <template>
-  <div class="min-h-screen relative bg-slate-900 text-white overflow-y-auto md:overflow-hidden flex items-start md:items-center justify-center pt-24 md:pt-0">
-    <!-- Global Header -->
-    <GlobalHeader />
-
-    <!-- Backgrounds -->
-    <div v-if="member" class="fixed inset-0 pointer-events-none">
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-900 to-black"></div>
-      <div class="absolute inset-0 opacity-20" :style="{ background: `radial-gradient(circle at 70% 30%, ${member.colorCode}, transparent 70%)` }"></div>
-    </div>
-
-    <div v-if="member" class="relative z-10 max-w-4xl w-full p-8 grid md:grid-cols-2 gap-12 items-center">
-      <!-- Image Side (Slideshow) -->
-      <div class="relative w-full">
-         <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden glass-panel border border-white/10 shadow-2xl group cursor-pointer" @click="openModal(currentSlide)">
-            <transition-group name="fade">
-                <img 
-                    v-for="(img, idx) in member.images" 
-                    v-show="currentSlide === idx"
-                    :key="img" 
-                    :src="img" 
-                    :alt="member.nameJa" 
-                    class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-[4000ms] ease-out scale-100"
-                    :class="{ 'scale-110': currentSlide === idx }"
-                >
-            </transition-group>
-            
-            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
-            
-            <!-- Indicators -->
-            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-                <button 
-                    v-for="(_, idx) in member.images" 
-                    :key="idx" 
-                    @click.stop="currentSlide = idx"
-                    class="w-2 h-2 rounded-full transition-all duration-300"
-                    :class="currentSlide === idx ? 'bg-white w-4' : 'bg-white/30 hover:bg-white/50'"
-                ></button>
-            </div>
-         </div>
-        
-        <!-- Decorative Circle -->
-        <div class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full border border-white/5 opacity-50 animate-spin-slow"></div>
-      </div>
-
-      <!-- Text Side -->
-      <div>
-         <div class="inline-block px-4 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-sm mb-6 tracking-widest">
-            MEMBER PROFILE
-         </div>
-         <h1 class="text-5xl md:text-6xl font-bold mb-2 tracking-wide">{{ member.nameJa }}</h1>
-         <p class="text-2xl text-slate-400 font-light mb-4 font-mono">{{ member.nameEn }}</p>
-
-         <div class="mb-4 text-slate-300 font-light tracking-wider">
-           <span class="text-white/60 text-sm mr-2">BORN:</span>
-           {{ member.birthday }}
-         </div>
-
-         <div class="flex flex-wrap gap-3 mb-6 text-sm tracking-widest text-slate-300">
-           <div 
-             v-for="rolePart in member.role" 
-             :key="rolePart"
-             class="px-3 py-1 border border-white/20 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
-           >
-             #{{ rolePart }}
-           </div>
-         </div>
-         
-         <div class="space-y-6">
-            <div class="glass-panel pl-6 pt-4 pb-5 rounded-xl border border-white/5 bg-white/5">
-                <span class="block text-xs uppercase tracking-widest text-slate-400 mb-1">Color</span>
-                <div class="flex items-center gap-3">
-                    <div class="w-6 h-6 rounded-full shadow-lg" :style="{ backgroundColor: member.colorCode }"></div>
-                    <span class="text-xl">{{ member.colorName }}</span>
-                </div>
-            </div>
-            
-            <p class="text-slate-300 leading-relaxed text-justify whitespace-pre-line">
-              {{ member.bio }}
-            </p>
-         </div>
-
-         <div class="mt-12">
-            <router-link 
-              :to="backLink.path" 
-              class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors group"
-            >
-              <span class="group-hover:-translate-x-1 transition-transform">←</span> {{ backLink.text }}
-            </router-link>
-         </div>
-      </div>
-    </div>
-    
-    <div v-else class="text-center">
-        <h1 class="text-2xl mb-4">Member Not Found</h1>
-        <router-link to="/" class="text-blue-400 hover:text-blue-300">Return Home</router-link>
-    </div>
-
-    <!-- Image Modal -->
-    <Transition
-      enter-active-class="transition duration-100 ease-out"
-      enter-from-class="opacity-0"
-      enter-to-class="opacity-100"
-      leave-active-class="transition duration-100 ease-in"
-      leave-from-class="opacity-100"
-      leave-to-class="opacity-0"
-    >
-      <div 
-        v-if="selectedImageIndex !== null" 
-        class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4 cursor-pointer"
-        @click="closeModal"
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+    <!-- 上部ナビゲーション -->
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b pb-4" style="border-color: var(--line-subtle);">
+      <router-link
+        :to="backTarget.path"
+        class="font-mono text-[11px] tracking-[0.18em] text-[var(--fg-muted)] hover:text-[var(--fg-primary)]"
       >
-        <!-- Nav Buttons -->
-        <button @click.stop="prevImage" class="absolute left-4 md:left-8 text-white/50 hover:text-white transition-colors p-4 z-50">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 md:w-16 md:h-16">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-            </svg>
-        </button>
+        {{ backTarget.label }}
+      </router-link>
 
-        <button @click.stop="nextImage" class="absolute right-4 md:right-8 text-white/50 hover:text-white transition-colors p-4 z-50">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 md:w-16 md:h-16">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-            </svg>
-        </button>
-
-        <!-- Image -->
-        <transition name="fade-fast" mode="out-in">
-            <img 
-              :key="selectedImageIndex"
-              :src="member.images[selectedImageIndex]" 
-              alt="Expanded view" 
-              class="max-h-[90vh] max-w-[85vw] object-contain rounded-lg shadow-2xl select-none"
-              @click.stop
-            >
-        </transition>
-
-        <!-- Close -->
-        <button 
-          class="absolute top-8 right-8 text-white/50 hover:text-white transition-colors p-2"
-          @click="closeModal"
+      <div v-if="prevMember && nextMember" class="flex items-center gap-3 font-mono text-[11px] tracking-[0.14em]">
+        <button
+          type="button"
+          class="px-2.5 py-1 border text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]"
+          style="border-color: var(--line-subtle);"
+          @click="goToMember(prevMember.id)"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          ← {{ prevMember.no }} {{ prevMember.nameJa }}
+        </button>
+        <button
+          type="button"
+          class="px-2.5 py-1 border text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]"
+          style="border-color: var(--line-subtle);"
+          @click="goToMember(nextMember.id)"
+        >
+          {{ nextMember.no }} {{ nextMember.nameJa }} →
         </button>
       </div>
-    </Transition>
+    </div>
+
+    <div v-if="member" class="grid md:grid-cols-[minmax(0,400px)_1fr] gap-8 lg:gap-12 items-start">
+      <!-- 左：縦写真ビューア（ARTIST / LIVE / OFF-SHOT） -->
+      <div class="space-y-3">
+        <div class="relative aspect-[3/4] overflow-hidden border bg-[#D8DFE7]" style="border-color: var(--line-subtle);">
+          <div
+            class="absolute top-0 inset-x-0 h-[3px] z-10"
+            :style="{ backgroundColor: member.color.hex }"
+            aria-hidden="true"
+          />
+          <img
+            v-if="activePhoto"
+            :src="activePhoto.src"
+            :width="activePhoto.width"
+            :height="activePhoto.height"
+            :alt="`${member.nameJa} — ${activePhoto.label}`"
+            class="protected-photo w-full h-full object-cover object-top"
+          />
+          <p
+            v-if="activePhoto"
+            class="absolute bottom-2.5 left-2.5 px-2.5 py-1 bg-[#0F1722]/80 text-[#F3F2EE] font-mono text-[10px] tracking-[0.14em]"
+          >
+            {{ activePhoto.credit }}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 font-mono text-[11px]" role="tablist" aria-label="写真バリエーション">
+          <button
+            v-for="p in member.photos"
+            :key="p.key"
+            type="button"
+            role="tab"
+            :aria-selected="activePhotoKey === p.key ? 'true' : 'false'"
+            class="py-2 border tracking-[0.16em] transition-colors"
+            :class="activePhotoKey === p.key
+              ? 'bg-[#0F1722] text-[#F3F2EE] border-[#0F1722]'
+              : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'"
+            :style="activePhotoKey === p.key ? undefined : { borderColor: 'var(--line-subtle)' }"
+            @click="activePhotoKey = p.key"
+          >
+            {{ p.label }}
+          </button>
+        </div>
+      </div>
+
+      <!-- 右：引き算プロフィール表 + NOTE / 5 TRACKS -->
+      <div class="space-y-8">
+        <header class="border-b pb-5 space-y-2" style="border-color: var(--line-subtle);">
+          <div class="flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-[var(--fg-muted)]">
+            <span>MEMBER {{ member.no }}</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span
+                class="w-3 h-3 border border-[#3B4652]/40"
+                :style="{ backgroundColor: member.color.hex }"
+                aria-hidden="true"
+              />
+              <span>{{ member.color.name }} ({{ member.color.hex }})</span>
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-medium tracking-wide text-[var(--fg-primary)]">
+            {{ member.nameJa }}
+          </h1>
+          <p class="font-mono text-xs sm:text-sm tracking-[0.12em] text-[var(--fg-muted)]">
+            {{ member.nameRomaji }}
+          </p>
+        </header>
+
+        <!-- 公開データのみ（氏名・ローマ字・カラー・誕生日・出身地・身長・SNS） -->
+        <dl class="divide-y border-b text-sm" style="border-color: var(--line-subtle);">
+          <div class="py-3 grid grid-cols-[120px_1fr] gap-4 border-[var(--line-subtle)]">
+            <dt class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">BIRTHDAY</dt>
+            <dd class="font-mono text-[var(--fg-primary)]">{{ member.birthday }}</dd>
+          </div>
+          <div class="py-3 grid grid-cols-[120px_1fr] gap-4 border-[var(--line-subtle)]">
+            <dt class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">BIRTHPLACE</dt>
+            <dd class="text-[var(--fg-primary)]">{{ member.birthplace }}</dd>
+          </div>
+          <div class="py-3 grid grid-cols-[120px_1fr] gap-4 border-[var(--line-subtle)]">
+            <dt class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">HEIGHT</dt>
+            <dd class="font-mono text-[var(--fg-primary)]">{{ member.height }}</dd>
+          </div>
+          <div class="py-3 grid grid-cols-[120px_1fr] gap-4 border-[var(--line-subtle)]">
+            <dt class="font-mono text-[11px] tracking-[0.16em] text-[var(--fg-muted)]">SNS</dt>
+            <dd class="flex flex-wrap gap-4 font-mono text-xs">
+              <a
+                :href="member.sns.xUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--fg-primary)] underline underline-offset-4 hover:opacity-75"
+              >
+                X ({{ member.sns.x }}) ↗
+              </a>
+              <a
+                :href="member.sns.instagramUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--fg-primary)] underline underline-offset-4 hover:opacity-75"
+              >
+                Instagram ({{ member.sns.instagram }}) ↗
+              </a>
+            </dd>
+          </div>
+        </dl>
+
+        <!-- 控えめな NOTE / 5 TRACKS トグル -->
+        <details
+          open
+          class="border p-4 sm:p-5 space-y-4"
+          style="border-color: var(--line-subtle); background-color: var(--surface-panel);"
+        >
+          <summary class="cursor-pointer list-none flex items-center justify-between font-mono text-xs tracking-[0.2em] text-[var(--fg-primary)]">
+            <span>NOTE / 5 TRACKS</span>
+            <span class="text-[10px] text-[var(--fg-muted)]">TOGGLE ↕</span>
+          </summary>
+
+          <div class="pt-4 border-t space-y-5" style="border-color: var(--line-subtle);">
+            <div class="space-y-1.5">
+              <p class="font-mono text-[10px] tracking-[0.18em] text-[var(--fg-muted)]">AKISHIMA TIME NOTE</p>
+              <p class="text-sm leading-relaxed text-[var(--fg-primary)]">
+                「{{ member.note }}」
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <p class="font-mono text-[10px] tracking-[0.18em] text-[var(--fg-muted)]">RECENT 5 TRACKS</p>
+                <p class="font-mono text-[10px] text-[var(--fg-muted)]">{{ member.tracksTaste }}</p>
+              </div>
+              <ol class="divide-y border-y font-mono text-xs" style="border-color: var(--line-subtle);">
+                <li
+                  v-for="(track, idx) in member.tracks"
+                  :key="idx"
+                  class="py-2 flex items-baseline gap-3 text-[var(--fg-secondary)] border-[var(--line-subtle)]"
+                >
+                  <span class="text-[10px] text-[var(--fg-muted)]">0{{ idx + 1 }}</span>
+                  <span>{{ track }}</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div v-else class="py-16 border-y text-center space-y-4" style="border-color: var(--line-subtle);">
+      <p class="font-mono text-xs tracking-[0.16em] text-[var(--fg-muted)]">404 / MEMBER NOT FOUND</p>
+      <router-link
+        to="/profile"
+        class="inline-block font-mono text-xs tracking-[0.16em] px-4 py-2 border"
+        style="border-color: var(--line-subtle);"
+      >
+        PROFILE一覧へ戻る
+      </router-link>
+    </div>
   </div>
 </template>
-
-<style scoped>
-.glass-panel {
-    background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
-    backdrop-filter: blur(10px);
-}
-.animate-spin-slow {
-    animation: spin 30s linear infinite;
-}
-@keyframes spin {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-/* Transition classes */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 1s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
-/* Fast fade for modal image switching */
-.fade-fast-enter-active,
-.fade-fast-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.fade-fast-enter-from,
-.fade-fast-leave-to {
-  opacity: 0;
-}
-</style>
